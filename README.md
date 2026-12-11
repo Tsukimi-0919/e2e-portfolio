@@ -4,7 +4,7 @@
 [playwright-portfolio](https://github.com/Tsukimi-0919/playwright-portfolio) と**同じテスト対象・同じテスト観点**を e2e で実装し、従来型の決定的テストとAIエージェント型テストを比較します。
 
 - テスト対象：[HOTEL PLANISPHERE](https://hotel-example-site.takeyaqa.dev/ja/)（テスト自動化練習サイト）
-- テストレポート：GitHub Pages（main への push ごとに更新）
+- テストレポート：https://tsukimi-0919.github.io/e2e-portfolio/ （main への push ごとに更新）
 
 ## このリポジトリで示したいこと
 
