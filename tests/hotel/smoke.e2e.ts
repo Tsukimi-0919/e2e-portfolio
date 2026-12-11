@@ -9,12 +9,13 @@ import { describe, expect } from 'e2e';
  */
 describe('HOTEL PLANISPHERE スモーク', { tags: ['deterministic', 'smoke'] }, () => {
   test('トップページが表示される', async ({ app, browser }) => {
-    await app.open('/');
+    // app.url（/ja/）を開く。app.open('/') はドメイン直下（言語選択前のページ）になるので使わない
+    await app.open();
     await expect(browser).toHaveTitle(/HOTEL PLANISPHERE/);
   });
 
   test('ナビゲーションから宿泊予約ページへ移動できる', async ({ app, screen, browser }) => {
-    await app.open('/');
+    await app.open();
     // e2e はデフォルトで完全一致・大文字小文字区別（Playwright は部分一致）
     await screen.getByRole('link', '宿泊予約').tap();
     await expect(browser).toHaveURL(/plans\.html/);

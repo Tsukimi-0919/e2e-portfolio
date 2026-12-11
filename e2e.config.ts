@@ -11,6 +11,8 @@ import { htmlReporter } from '@e2e-dev/html-reporter';
 
 const app = {
   // HOTEL PLANISPHERE（テスト自動化練習サイト）
+  // 注意：app.open('/plans.html') のように / で始めるとドメイン直下になる。
+  //       日本語版のページは app.open('/ja/plans.html') のように /ja/ から書く。
   url: process.env.APP_URL ?? 'https://hotel-example-site.takeyaqa.dev/ja/',
 };
 
