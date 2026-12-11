@@ -1,0 +1,22 @@
+{
+  "name": "e2e-portfolio",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "e2e run",
+    "test:ci": "e2e run --tag deterministic",
+    "report": "e2e report e2e-report/index.html",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@e2e-dev/html-reporter": "0.0.4",
+    "@e2e-dev/web": "0.17.2",
+    "@types/node": "26.6.11",
+    "e2e": "0.26.1",
+    "typescript": "7.0.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.8.0 || ^22.22.3"
+  }
+}

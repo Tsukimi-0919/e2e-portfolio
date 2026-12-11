@@ -1,0 +1,5 @@
+# Windows と Linux（CI）で改行コードを揃える
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webm binary

@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+
+# e2e の実行結果（レポート・動画・ログ）
+.e2e/*
+# フェーズ2：エージェント操作の録画キャッシュはコミットして CI で再生する
+!.e2e/cache/
+
+e2e-report/
+
+# シークレットになりうるファイル（念のため）
+*.pem
+*.key
+*.p12
+credentials*.json
+.npmrc.local
