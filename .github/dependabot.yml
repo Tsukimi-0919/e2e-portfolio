@@ -1,0 +1,29 @@
+# 依存パッケージと GitHub Actions の更新 PR を週1回まとめて作る。
+# cooldown：公開直後のバージョンは数日待ってから提案させる（乗っ取られたパッケージの即時混入を避ける）。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    groups:
+      e2e:
+        patterns: ['e2e', '@e2e-dev/*']
+      dev-tools:
+        patterns: ['*']
+        exclude-patterns: ['e2e', '@e2e-dev/*']
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

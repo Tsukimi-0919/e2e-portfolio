@@ -1,5 +1,11 @@
 # 決定的テスト（#deterministic タグ）だけを CI で実行し、HTML レポートを GitHub Pages に公開する。
-# agent.assert を使うテストは毎回モデルを呼ぶため、CI では実行しない（APIキー不要）。
+# agent.assert を使うテストは毎回モデルを呼ぶため、CI では実行しない（APIキーを CI に置かない）。
+#
+# セキュリティ方針
+# - pull_request_target は使わない（フォークからの PR に書き込み権限やシークレットを渡さない）
+# - GITHUB_TOKEN の権限は最小限。ジョブごとに必要な分だけ与える
+# - 外部 action はすべてコミット SHA で固定（タグの付け替えによる差し替えを防ぐ）
+# - Pages への公開は main への push のときだけ
 name: e2e
 
 on:
@@ -8,8 +14,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,23 +24,29 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
     env:
       E2E_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
       - name: Install browsers
-        run: npx e2e-web install chromium --with-deps
+        run: npx --no-install e2e-web install chromium --with-deps
 
+      - name: Type check
+        run: npm run typecheck
       - name: Run deterministic tests
         run: npm run test:ci
 
@@ -53,15 +64,16 @@ jobs:
           retention-days: 7
 
       - name: Upload report for Pages
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-        uses: actions/upload-pages-artifact@v4
+        if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: e2e-report
 
   deploy:
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     needs: test
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
@@ -70,4 +82,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
