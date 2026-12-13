@@ -2,15 +2,19 @@
   "name": "e2e-portfolio",
   "version": "1.0.0",
   "scripts": {
-    "test": "e2e run",
+    "test": "e2e run --tag deterministic",
     "test:ci": "e2e run --tag deterministic",
     "report": "e2e report e2e-report/index.html",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "test:agent": "e2e run --tag agent",
+    "test:all": "e2e run"
   },
   "devDependencies": {
+    "@ai-sdk/anthropic": "4.0.120",
     "@e2e-dev/html-reporter": "0.0.4",
     "@e2e-dev/web": "0.17.2",
     "@types/node": "26.6.11",
+    "ai": "7.1.5",
     "e2e": "0.26.1",
     "typescript": "7.0.2"
   },

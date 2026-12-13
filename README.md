@@ -17,7 +17,7 @@
 | フェーズ | 内容 | AIモデル | 状態 |
 |---|---|---|---|
 | 1 | Playwright版の観点を決定的テストとして移植（77本） | 不要 | ✅ 完了 |
-| 2 | 同じ観点をエージェントステップで実装、録画キャッシュの効果を記録 | Anthropic API | ⏳ |
+| 2 | 一部の観点（A-11・A-12・B-1-6）をエージェントでも実装し、決定的テストと比較 | Anthropic API | 🚧 進行中 |
 | 3 | `e2e explore` による探索テストと観点表の突き合わせ | Anthropic API | ⏳ |
 | 4 | 比較レポートのまとめ | - | ⏳ |
 
@@ -26,6 +26,7 @@
 ```
 e2e.config.ts               # e2e の設定（対象URL・ブラウザ・レポーター）
 tests/hotel/*.e2e.ts        # HOTEL PLANISPHERE のテスト
+tests/hotel/agent-compare.e2e.ts  # フェーズ2：エージェントとの比較（#agent）
 pages/hotel/*.ts            # ページオブジェクト
 test-data/*.ts              # テストデータ（料金表・境界値・ユーザーなど）
 docs/test-viewpoints.md     # テスト観点表
@@ -65,10 +66,22 @@ npm ci
 npx e2e-web install chromium
 npx e2e telemetry disable    # 匿名の利用データ送信をオフにする（任意）
 
-npm test                     # すべてのテスト
+npm test                     # 決定的テストのみ（AIモデル不要）
 npm run test:ci              # 決定的テストのみ（CI と同じ）
 npm run report               # HTML レポートを開く
 ```
+
+### エージェントテスト（フェーズ2）
+
+Anthropic の API キーが必要です。キーはファイルに書かず、実行するターミナルでだけ設定します。
+
+```bash
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY   # 入力した文字は画面に表示されない
+npm run test:agent           # エージェントテストのみ
+unset ANTHROPIC_API_KEY      # 終わったら消す
+```
+
+キーが設定されていないときは、エージェントテストはスキップされます。
 
 ## セキュリティ
 

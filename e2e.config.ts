@@ -1,13 +1,20 @@
 import type { E2EConfig } from 'e2e';
 import { web } from '@e2e-dev/web';
 import { htmlReporter } from '@e2e-dev/html-reporter';
+import { anthropic } from '@ai-sdk/anthropic';
 
 /**
  * e2e-portfolio の設定
  *
- * - フェーズ1（今）：AIモデルなし。決定的テスト（screen ロケータ + expect）だけを動かす。
- * - フェーズ2：Anthropic API を入れたら、下の agents のコメントを外す。
+ * - 決定的テスト（#deterministic）：AIモデルなし。CI でもローカルでも動く。
+ * - エージェントテスト（#agent）：Anthropic のモデルを使う。
+ *   環境変数 ANTHROPIC_API_KEY があるときだけモデルを設定する。
+ *   キーはファイルに書かず、ローカルのターミナルでだけ設定する（CI には置かない）。
  */
+
+const agents = process.env.ANTHROPIC_API_KEY
+  ? { default: { model: anthropic('claude-sonnet-5-5') } }
+  : undefined;
 
 const app = {
   // HOTEL PLANISPHERE（テスト自動化練習サイト）
@@ -17,8 +24,7 @@ const app = {
 };
 
 export default {
-  // フェーズ2で有効にする（npm i -D ai @ai-sdk/anthropic と ANTHROPIC_API_KEY が必要）
-  // agents: { default: { model: anthropic('claude-haiku-5-5') } },
+  ...(agents ? { agents } : {}),
 
   tests: ['tests/**/*.e2e.ts'],
   targets: [
