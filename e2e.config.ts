@@ -13,7 +13,15 @@ import { anthropic } from '@ai-sdk/anthropic';
  */
 
 const agents = process.env.ANTHROPIC_API_KEY
-  ? { default: { model: anthropic('claude-sonnet-5-5') } }
+  ? {
+      default: {
+        model: anthropic('claude-sonnet-5-5'),
+        // Sonnet 5.5 の思考ブロック（thinking）は、作られたときの会話・ツール一覧に結びついている。
+        // e2e 0.26.1 では、ステップの途中でツール一覧が変わると、過去の思考ブロックを送り直して
+        // 「Invalid `signature` in `thinking` block」で失敗することがあったため、思考をオフにしている。
+        providerOptions: { anthropic: { thinking: { type: 'disabled' } } },
+      },
+    }
   : undefined;
 
 const app = {
