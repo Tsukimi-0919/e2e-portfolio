@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-13T08:57:42.496Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"テスト太郎\" into textbox \"氏名 必須\"",
+        "target": {
+          "role": "textbox",
+          "name": "氏名 必須"
+        },
+        "value": "テスト太郎"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"予約内容を確認する\"",
+        "target": {
+          "role": "button",
+          "name": "予約内容を確認する"
+        }
+      },
+      {
+        "name": "scrollTo",
+        "summary": "scroll combobox \"確認のご連絡 必須\" into view",
+        "target": {
+          "role": "combobox",
+          "name": "確認のご連絡 必須"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/hotel/agent-compare.e2e.ts::%E3%83%95%E3%82%A7%E3%83%BC%E3%82%BA2%20%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E6%AF%94%E8%BC%83::B-1-6%20%E7%A2%BA%E8%AA%8D%E3%81%AE%E3%81%94%E9%80%A3%E7%B5%A1%E3%81%8C%E6%9C%AA%E9%81%B8%E6%8A%9E%E3%81%A0%E3%81%A8%E5%85%A5%E5%8A%9B%E3%82%A8%E3%83%A…",
+      "targetId": "chromium",
+      "instructionDigest": "20899aa4582a316fdcd77a6d7dd2c04b491c69e5d32626e38d8dadd1afbcc84f",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default",
+      "identityDigest": "dcaf9caacba52b70a5e9c55c161323771f8914fc2e473e9f510db4b7cf429245"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "氏名に「テスト太郎」を入力し、確認のご連絡は未選択のまま「予約内容を確認する」を押した。ページは遷移せず、確認のご連絡の欄が赤枠とエラーアイコンの入力エラー表示になった。氏名は正常表示。エラーメッセージの文言は画面上に出ていない。",
+    "startPath": "/ja/reserve.html?plan-id=0",
+    "endPath": "/ja/reserve.html?plan-id=0",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "氏名 必須",
+        "value": "テスト太郎"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "氏名 必須"
+      }
+    ],
+    "endWaitMs": 13407,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "25ef1bbcd46e95ceca1c16dbf164ccdffaeba3334396861b78d6d93480414892",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "208198b2b8e7dbde3be87c7b87d88f2cc253358a85382c31df69737e65680f49",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
