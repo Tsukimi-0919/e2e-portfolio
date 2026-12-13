@@ -48,8 +48,13 @@ export class ReservePage {
     this.submit = screen.getByRole('button', '予約内容を確認する', partial);
   }
 
+  /**
+   * 「確認のご連絡」を選ぶ。
+   * Playwright の selectOption('no') は value でも表示名でも探すが、
+   * e2e は文字列を「表示名」として扱うため、value で選ぶことを明示する。
+   */
   async selectContact(method: ContactMethod) {
-    await this.contact.selectOption(method);
+    await this.contact.selectOption({ value: method });
   }
 
   /**
