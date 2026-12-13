@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-12-13T09:05:15.160Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"{{param:/date}}\" into textbox \"宿泊日 必須\"",
+        "target": {
+          "role": "textbox",
+          "name": "宿泊日 必須"
+        },
+        "value": "{{param:/date}}"
+      },
+      {
+        "name": "press",
+        "summary": "press \"Tab\" on textbox \"宿泊日 必須\"",
+        "target": {
+          "role": "textbox",
+          "name": "宿泊日 必須"
+        },
+        "key": "Tab"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "tests/hotel/agent-compare.e2e.ts::%E3%83%95%E3%82%A7%E3%83%BC%E3%82%BA2%20%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E6%AF%94%E8%BC%83::A-11%E3%83%BBA-12%20%E3%81%99%E3%81%B9%E3%81%A6%E3%81%AE%E7%B5%84%E3%81%BF%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E5%90%88%E8%A8%88%E9%87%91%E9%A1%8D%EF%B…",
+      "targetId": "chromium",
+      "instructionDigest": "f8a805384f77832c498d808337a4bac3b22129e8daed34a2e9a6b7952ba4ca08",
+      "paramsDigest": "87cee971a7f69a719dce663070150388c35f25aa533a961aa63f766b16420b33",
+      "callIndex": 0,
+      "agent": "default",
+      "identityDigest": "65cd4079c1625e0455241590853852bc02ecec7d75f8f08a29328d1a494579ba"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "宿泊日に 2026/12/18 を入力し、Tab を押してカレンダーを閉じた。宿泊日は 2026/12/18、フォーカスは宿泊数に移動、合計は 7,000円 のまま。",
+    "startPath": "/ja/reserve.html?plan-id=0",
+    "endPath": "/ja/reserve.html?plan-id=0",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "宿泊日 必須",
+        "value": "{{param:/date}}"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "宿泊日 必須",
+        "value": "2026/12/14"
+      }
+    ],
+    "endWaitMs": 12307,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "25ef1bbcd46e95ceca1c16dbf164ccdffaeba3334396861b78d6d93480414892",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "208198b2b8e7dbde3be87c7b87d88f2cc253358a85382c31df69737e65680f49",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
