@@ -33,6 +33,9 @@ export const pricingCases: PricingCase[] = [
   { id: 'A-9', rule: '観光プランは1回分', weekday: '水', term: 2, headCount: 1, addOns: ['観光'], expected: 15000 },
   { id: 'A-10', rule: '追加プランは土日でも割増しなし', weekday: '土', term: 1, headCount: 1, addOns: ['朝食'], expected: 9750 },
   { id: 'A-11', rule: 'すべての組み合わせ', weekday: '金', term: 2, headCount: 2, addOns: ['朝食', 'チェックイン', '観光'], expected: 39500 },
+  // 探索テスト（フェーズ3）で、AIが大きな金額を誤って「計算が合わない」と報告したことから追加した上限値の確認。
+  // 水曜から9泊（土日2泊）：(7,000×7 + 8,750×2)×9人 = 598,500 ／ 朝食 1,000×9泊×9人 = 81,000 ／ チェックイン・観光 1,000×9人×2 = 18,000
+  { id: 'A-13', rule: '上限値（9泊・9名・追加プランすべて）', weekday: '水', term: 9, headCount: 9, addOns: ['朝食', 'チェックイン', '観光'], expected: 697500 },
 ];
 
 /** 画面の表示形式（例：39,500円）にする */

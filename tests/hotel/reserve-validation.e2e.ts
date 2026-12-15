@@ -85,6 +85,22 @@ describe('B-1 宿泊予約の入力チェック', { tags: ['deterministic'] }, (
     }
   });
 
+  test('B-1-9 氏名が空白だけだと入力エラーになり、確認画面に進まない', async ({ browser }) => {
+    await reservePage.username.fill('   ');
+    await reservePage.selectContact('no');
+
+    // 探索テスト（フェーズ3）で見つかった不具合。今のサイトでは空白だけの氏名が通ってしまうため、
+    // ここから先は「失敗することがわかっている」として印を付ける。
+    // 入力までの操作で失敗した場合は印の前なので、ふつうの失敗として報告される。
+    // サイトが直るとこのテストは成功し、「予想に反して成功した」と CI が知らせてくれるので、そのとき印を外す。
+    test.fail('既知の不具合：空白だけの氏名を受け付けて確認画面に進む（探索テストで発見）');
+
+    await reservePage.submit.tap();
+
+    await expect(reservePage.usernameError).toBeVisible();
+    await expect(browser).toHaveURL(/reserve\.html/);
+  });
+
   test('B-1-8 ご要望は140文字までしか入力できない', async () => {
     const text141 = 'あ'.repeat(140) + 'い';
 
