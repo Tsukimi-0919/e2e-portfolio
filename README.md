@@ -175,6 +175,7 @@ docs/explore-findings.md    # 探索テストの記録と判定（フェーズ3�
 ## 実行方法
 
 Node.js 24.8 以上（または 22.22.3 以上）が必要です。Windows では WSL 上で実行します。
+Windows + WSL での環境構築と毎回の手順、つまずいたことは [docs/local-setup.md](docs/local-setup.md) にまとめています。
 
 ```bash
 npm ci
